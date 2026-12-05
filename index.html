@@ -22,7 +22,7 @@
             <a href="#about"> About</a>
             <a href="#contact"> Contact / Location</a>
         </nav>
-        <a class="cart-link" href="#order"><span>Order Now</span></a>
+        <a class="cart-link" href="#order">Order Now</a>
     </header>
 
     <!--hero section-->
@@ -42,7 +42,7 @@
 
 
 <!-- Highlights Section -->
-<section class="section highlights-section" id="highlights">
+<section class="section highlights-section">
     <div class="section-heading">
         <p class="eyebrow">Why T'Bur</p>
         <h2>Easy <span>Ordering</span></h2>
@@ -86,6 +86,7 @@
                 <h2> Our <span> Menu </span></h2>
                 <p> Find your favorites and choose what you want to enjoy.</p>
             </div>
+            <div class="menu-layout"><div> <!-- NEW: menu + cart side by side -->
             <div class="menu-grid"> 
                 <article class="food-card">
                     <img src="images/burgerpicture.png" alt="Double patty cheeseburger">
@@ -94,9 +95,12 @@
                             <h3> Double-Patty cheeseburger</h3>
                             <p> Juicy and delicious.</p>
                         </div>
-                        <strong>₱84</strong>
+                        <strong>₱75</strong>
                     </div>
-                    <a class="small-button" href="#order"> Order this</a>
+                    <div class="order-controls"> <!-- CHANGED: link became quantity + button -->
+                        <input type="number" class="food-quantity" value="1" min="1">
+                        <button class="small-button add-cart" data-name="Double-Patty Cheeseburger" data-price="75">Order this</button>
+                    </div>
                 </article>
                 <article class="food-card">
                     <img src="images/fries.png" alt="Fresh French fries">
@@ -105,9 +109,12 @@
                             <h3>French Fries</h3>
                             <p>Delicious and Yummy</p>
                         </div>
-                        <strong>₱48</strong>
+                        <strong>₱50</strong>
                     </div>
-                    <a class="small-button" href="#order">Order this</a>
+                    <div class="order-controls">
+                        <input type="number" class="food-quantity" value="1" min="1">
+                        <button class="small-button add-cart" data-name="French Fries" data-price="50">Order this</button>
+                    </div>
                 </article>
 
                 <article class="food-card"> 
@@ -119,11 +126,111 @@
                         </div>
                         <strong>₱55</strong>
                     </div>
-                    <a class="small-button"href="#order"> Order this</a>
+                    <div class="order-controls">
+                        <input type="number" class="food-quantity" value="1" min="1">
+                        <button class="small-button add-cart" data-name="Iced Milk Tea" data-price="55">Order this</button>
+                    </div>
                 </article>
+
+                <!-- NEW: extra food, hidden until See More Menu -->
+                <article class="food-card extra-food">
+                    <img src="images/chicken-burger.jpg" alt="Chicken burger">
+                    <div class="food-info">
+                        <div>
+                            <h3>Chicken Burger</h3>
+                            <p>Crispy and delicious.</p>
+                        </div>
+                        <strong>₱62</strong>
+                    </div>
+                    <div class="order-controls">
+                        <input type="number" class="food-quantity" value="1" min="1">
+                        <button class="small-button add-cart" data-name="Chicken Burger" data-price="62">Order this</button>
+                    </div>
+                </article>
+                <article class="food-card extra-food">
+                    <img src="images/Cheese-Fries.jpg" alt="Cheese fries">
+                    <div class="food-info">
+                        <div>
+                            <h3>Cheese Fries</h3>
+                            <p>Delicious cheesy fries.</p>
+                        </div>
+                        <strong>₱40</strong>
+                    </div>
+                    <div class="order-controls">
+                        <input type="number" class="food-quantity" value="1" min="1">
+                        <button class="small-button add-cart" data-name="Cheese Fries" data-price="40">Order this</button>
+                    </div>
+                </article>
+                <article class="food-card extra-food">
+                    <img src="images/cookies and cream bubble tea.jpg" alt="Cookies and Cream Bubble Tea">
+                    <div class="food-info">
+                        <div>
+                            <h3>Cookies & Cream Bubble Tea</h3>
+                            <p>Delicious bubble tea with cookies and cream.</p>
+                        </div>
+                        <strong>₱55</strong>
+                    </div>
+                    <div class="order-controls">
+                        <input type="number" class="food-quantity" value="1" min="1">
+                        <button class="small-button add-cart" data-name="Cookies and Cream Bubble Tea" data-price="55">Order this</button>
+                    </div>
+                </article>
+            </div>
+            
+            <button id="see-more-button" class="small-button">See More Menu</button> <!-- NEW -->
+            </div>
+
+            <!-- NEW: shopping cart -->
+            <aside class="cart-box" id="order">
+                <h3>Order Cart</h3>
+                <div id="cart-items"><p>Your cart is empty.</p></div>
+                <hr>
+                <h3>Total: ₱<span id="total">0</span></h3>
+                <button type="button" class="clear-button">Clear Cart</button>
+                <form id="order-form">
+                    <input type="text" id="customer-name" placeholder="Your name" required>
+                    <input type="tel" id="customer-contact" placeholder="Contact number (09XXXXXXXXX)" pattern="09[0-9]{9}" title="Enter an 11-digit number starting with 09" required>
+                    <input type="time" id="pickup-time" required>
+                    <button type="submit" class="button button-red">Place Order</button>
+                </form>
+            </aside>
             </div>
             <p class="note">Explore our delicious selections and find your new favorite</p>
         </section>
+
+<!-- NEW: Reservation Section -->
+<section class="section" id="reserve">
+    <div class="section-heading">
+        <h2>Seat <span>Reservation</span></h2>
+        <p>Reserve your seat at T’Bur Maramag!</p>
+    </div>
+    <form id="reservation-form" class="reservation-box">
+        <input type="text" id="reserve-name" placeholder="Your name" required>
+        <input type="tel" id="reserve-contact" placeholder="Contact number (09XXXXXXXXX)" pattern="09[0-9]{9}" title="Enter an 11-digit number starting with 09" required>
+        <label for="reserve-date">Date</label>
+        <input type="date" id="reserve-date" required>
+        <label for="reserve-time">Time</label>
+        <input type="time" id="reserve-time" required>
+        <label for="guests">Number of Guests</label>
+        <input type="number" id="guests" min="1" max="20" value="1" required>
+        <button type="submit" class="button button-red">Reserve Now</button>
+    </form>
+</section>
+
+<!-- NEW: Promotions Section -->
+<section class="section" id="promos">
+    <div class="section-heading">
+        <h2>Special <span>Promotions</span></h2>
+    </div>
+    <div class="promo-card">
+        <div class="promo-photo">
+            <img src="images/T’Bur Special Promotions Food Poster.jpg" alt="Burger special">
+            <span class="promo-tag">Special Offer</span>
+        </div>
+        <h3>Special Offer</h3>
+        <p>The lucky winner gets a free Special Promo!</p>
+    </div>
+</section>
 
 <!--about section -->
      <section class="section about-section" id="about">
@@ -147,7 +254,7 @@
         <h3>Contact & Location</h3>
         <p><strong>Location:</strong> Maramag, Bukidnon</p>
         <p><strong>Business hours:</strong> 8:00am - 5:00pm </p>
-        <p><strong>Social media:</strong> https://www.facebook.com/BurgerAndTea</p>
+        <p><b>Contact:</b> 0991-887-5854</p>
       </div>
     </section>
 
@@ -159,13 +266,12 @@
     </a>
 
     <div class="footer-contact">
-      <p><b>Location:</b>Maramag Bukidnon</p>
-      <p><b>Contact:</b> 0991-887-5854</p>
+      <p><strong>Social media:</strong> <a href="https://www.facebook.com/BurgerAndTea" target="_blank" rel="noopener">facebook.com/BurgerAndTea</a></p>
     </div>
 
     <p>© 2026 T’Bur Maramag. Developed by Daniel Celeste.</p>
     <a href="#home">Back to top ↑</a>
   </footer>
+  <script src="JavaScript/script.js"></script> <!-- NEW -->
 </body>
 </html>
-                  
